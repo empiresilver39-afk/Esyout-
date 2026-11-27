@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100d17">
+<title>Our Little Cinema ❤️</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:#100d17;color:#fff;
+ font-family:Georgia,serif;overflow-x:hidden;
+}
+button{font-family:inherit;cursor:pointer}
+#lock{
+ position:fixed;inset:0;z-index:20;
+ display:flex;align-items:center;justify-content:center;
+ text-align:center;padding:25px;
+ background:radial-gradient(circle,#573044,#100d17 75%);
+}
+.lock-content{width:100%;max-width:380px}
+.lock-heart{font-size:55px;animation:pulse 2s infinite}
+.lock-content h1{font-size:36px;font-weight:normal;margin:20px 0;color:#ffd4df}
+.lock-content p{color:#d8b8c5;line-height:1.8;margin-bottom:25px}
+#password{
+ width:100%;padding:16px;border-radius:30px;
+ border:1px solid #d98ba7;background:#ffffff0c;
+ color:white;text-align:center;font-size:20px;letter-spacing:5px;
+ outline:none;
+}
+#enter{
+ margin-top:18px;padding:14px 38px;border:0;
+ border-radius:30px;color:white;font-size:16px;
+ background:linear-gradient(120deg,#d95c87,#8e315c);
+}
+#error{color:#ff9eb9;margin-top:15px;min-height:20px}
+#site{display:none}
+.hero{
+ min-height:100svh;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;text-align:center;
+ padding:30px 20px;
+ background:radial-gradient(ellipse at center,#593044,#100d17 72%);
+ position:relative;overflow:hidden;
+}
+.eyebrow{letter-spacing:6px;color:#e7a3ba;font-size:11px}
+.hero h1{
+ font-size:clamp(42px,10vw,75px);font-weight:normal;
+ color:#ffe2e9;margin:30px 0;
+ text-shadow:0 0 35px #e85d92;
+ animation:appear 2s ease both;
+}
+.hero p{color:#e8c2cf;line-height:2}
+.scroll{margin-top:55px;color:#f3a6c0;font-size:13px;letter-spacing:3px}
+.heart{font-size:27px;margin-top:20px;animation:pulse 1.6s infinite}
+section{padding:75px 18px;text-align:center}
+.heading{font-size:31px;font-weight:normal;color:#f6b4c8;margin-bottom:30px}
+.intro{
+ max-width:650px;margin:auto;line-height:2.2;
+ color:#f1dce4;font-size:18px;
+ background:#ffffff09;border:1px solid #ffffff1c;
+ border-radius:22px;padding:30px 23px;
+}
+.gallery{
+ max-width:850px;margin:auto;
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;
+}
+.photo{
+ overflow:hidden;border-radius:16px;
+ border:1px solid #e8a1b744;
+ background:#281522;box-shadow:0 10px 30px #0008;
+ animation:appear 1s ease both;
+}
+.photo img{
+ width:100%;height:250px;object-fit:cover;
+ display:block;transition:transform .8s;
+}
+.photo:active img{transform:scale(1.08)}
+.photo:first-child{grid-column:span 2}
+.photo:first-child img{height:350px}
+.video-note{color:#d8b8c5;margin-bottom:20px}
+.music-card{
+ max-width:450px;margin:auto;padding:30px 20px;
+ background:linear-gradient(145deg,#462337,#211421);
+ border:1px solid #d88ba744;border-radius:25px;
+}
+.disc{
+ width:130px;height:130px;border-radius:50%;
+ margin:0 auto 25px;
+ background:repeating-radial-gradient(circle,#17121b 0 5px,#40303d 6px 9px);
+ border:5px solid #bd7994;
+ display:flex;align-items:center;justify-content:center;
+ box-shadow:0 0 30px #e65d8950;
+}
+.disc span{font-size:35px}
+.playing{animation:spin 8s linear infinite}
+.music-card h3{font-size:22px;font-weight:normal;color:#ffd7e3}
+.music-card p{color:#d5afbe;margin:12px 0 22px;font-size:14px}
+.music-card button{
+ border:0;border-radius:30px;padding:14px 30px;
+ background:#d75d88;color:white;font-size:16px;
+}
+.last{
+ background:radial-gradient(circle,#472236,#100d17);
+ padding:85px 20px;text-align:center;
+}
+.last h2{font-size:35px;color:#ffd2df;font-weight:normal}
+.last p{color:#e9bfce;margin-top:22px;line-height:2}
+.last .big{font-size:45px;margin-top:25px}
+footer{text-align:center;padding:30px;color:#bd8b9f;font-size:12px}
+@keyframes pulse{50%{transform:scale(1.18);opacity:.8}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes appear{
+ from{opacity:0;transform:translateY(25px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.float{
+ position:fixed;bottom:-30px;z-index:10;
+ pointer-events:none;color:#f49ab7;
+ animation:up 8s linear forwards;
+}
+@keyframes up{
+ to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+@media(max-width:480px){
+ .photo img{height:190px}
+ .photo:first-child img{height:270px}
+ section{padding:60px 14px}
+ .intro{font-size:16px}
+}
+</style>
+</head>
+<body>
+
+<div id="lock">
+ <div class="lock-content">
+  <div class="lock-heart">♡</div>
+  <h1>A Little Secret</h1>
+  <p>Some beautiful stories deserve their own password.<br>Enter yours to discover this little world ❤️</p>
+  <input id="password" type="password" inputmode="numeric" placeholder="Enter Password">
+  <br>
+  <button id="enter" onclick="unlock()">Open My Gift ❤️</button>
+  <div id="error"></div>
+ </div>
+</div>
+
+<div id="site">
+ <header class="hero">
+  <div class="eyebrow">A STORY MADE WITH LOVE</div>
+  <h1>Our Little Cinema</h1>
+  <p>Every moment has a story...<br>And some stories are worth keeping forever.</p>
+  <div class="heart">♥</div>
+  <div class="scroll">SCROLL TO DISCOVER ↓</div>
+ </header>
+
+ <section>
+  <h2 class="heading">A Message From My Heart 💌</h2>
+  <div class="intro">
+   If life were a movie, some moments would deserve to be played over and over again.
+   <br><br>
+   And some people make even the simplest moments feel like the most beautiful scenes.
+   <br><br>
+   This little place is a collection of memories, feelings, and moments that deserve to stay special.
+   <br><br>
+   I hope every time you visit, you find a reason to smile. ❤️
+  </div>
+ </section>
+
+ <section>
+  <h2 class="heading">Our Memories 📸</h2>
+  <div class="gallery">
+   <div class="photo"><img src="https://raw.githubusercontent.com/empiresilver39-afk/Esyout-/main/01be67f6-6456-45c5-b651-8fc8e993c492.jpeg" loading="lazy"></div>
+   <div class="photo"><img src="https://raw.githubusercontent.com/empiresilver39-afk/Esyout-/main/3f67e5d3-e7ab-41d9-af70-6327cb20f9c8.jpeg" loading="lazy"></div>
+   <div class="photo"><img src="https://raw.githubusercontent.com/empiresilver39-afk/Esyout-/main/5cf016df-d783-418d-80f5-dacd4278085e.jpeg" loading="lazy"></div>
+   <div class="photo"><img src="https://raw.githubusercontent.com/empiresilver39-afk/Esyout-/main/97345638-2aa3-4629-b4c7-36cc8cf1dd62.jpeg" loading="lazy"></div>
+   <div class="photo"><img src="https://raw.githubusercontent.com/empiresilver39-afk/Esyout-/main/a4b528e2-98c6-4e99-a320-7b12a14f68f0.jpeg" loading="lazy"></div>
+   <div class="photo"><img src="https://raw.githubusercontent.com/empiresilver39-afk/Esyout-/main/b1feeab5-6287-45d7-a609-74b220999dc5.jpeg" loading="lazy"></div>
+   <div class="photo"><img src="https://raw.githubusercontent.com/empiresilver39-afk/Esyout-/main/f51f249e-98e8-45f2-be47-44193b4fa270.jpeg" loading="lazy"></div>
+  </div>
+ </section>
+
+ <section>
+  <h2 class="heading">A Song For You 🎶</h2>
+  <div class="music-card">
+   <div class="disc" id="disc"><span>♥</span></div>
+   <h3>علي باب السيما</h3>
+   <p>Amir Eid · A little melody for you</p>
+   <button onclick="toggleMusic()" id="musicBtn">▶ Play Our Song</button>
+   <audio id="song" loop preload="none">
+    <source src="https://raw.githubusercontent.com/empiresilver39-afk/Esyout-/refs/heads/main/Albumaty.Com_amyr_ayd_ali_bab_alsyma.mp3" type="audio/mpeg">
+   </audio>
+  </div>
+ </section>
+
+ <div class="last">
+  <h2>To Be Continued... ❤️</h2>
+  <p>Some stories don't need an ending.<br>They just need beautiful moments.</p>
+  <div class="big">♡</div>
+ </div>
+
+ <footer>Made with love ❤️</footer>
+</div>
+
+<script>
+function unlock(){
+ const p=document.getElementById('password').value;
+ if(p==='1072009'){
+  document.getElementById('lock').style.display='none';
+  document.getElementById('site').style.display='block';
+  window.scrollTo(0,0);
+ }else{
+  document.getElementById('error').textContent='Try again, sweetheart ❤️';
+ }
+}
+document.getElementById('password').addEventListener('keydown',e=>{
+ if(e.key==='Enter')unlock();
+});
+
+const song=document.getElementById('song');
+const btn=document.getElementById('musicBtn');
+const disc=document.getElementById('disc');
+
+function toggleMusic(){
+ if(song.paused){
+  song.play().then(()=>{
+   btn.textContent='Ⅱ Pause Our Song';
+   disc.classList.add('playing');
+  }).catch(()=>{
+   btn.textContent='▶ Try Again';
+  });
+ }else{
+  song.pause();
+  btn.textContent='▶ Play Our Song';
+  disc.classList.remove('playing');
+ }
+}
+song.addEventListener('ended',()=>{
+ btn.textContent='▶ Play Our Song';
+ disc.classList.remove('playing');
+});
+
+setInterval(()=>{
+ if(document.getElementById('site').style.display==='block'){
+  const h=document.createElement('div');
+  h.className='float';
+  h.textContent=Math.random()>.5?'♥':'♡';
+  h.style.left=Math.random()*100+'vw';
+  h.style.fontSize=(14+Math.random()*18)+'px';
+  h.style.animationDuration=(6+Math.random()*5)+'s';
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),11000);
+ }
+},850);
+</script>
+</body>
+</html>
